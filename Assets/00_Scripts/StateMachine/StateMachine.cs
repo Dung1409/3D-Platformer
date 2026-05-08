@@ -22,6 +22,10 @@ public class StateMachine<T>
         currentState?.FixedUpdate();
     }
 
+    public void LastUpdate()
+    {
+        currentState?.LastUpdate();
+    }
     public void Exit()
     {
         currentState?.Exit();

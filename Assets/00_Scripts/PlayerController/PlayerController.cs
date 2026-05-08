@@ -40,14 +40,17 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        Debug.Log(Input.MoveInput);
-        Debug.Log(stateMachine.Machine.currentState);
         stateMachine.Update();
     }
 
     void FixedUpdate()
     {
         stateMachine.FixedUpdate();
+    }
+
+    void LateUpdate()
+    {
+        stateMachine.LastUpdate();
     }
 
     #region Movement

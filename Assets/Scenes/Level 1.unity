@@ -291,7 +291,7 @@ Transform:
   m_GameObject: {fileID: 289039308}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -8.12, z: 0}
+  m_LocalPosition: {x: 0, y: -8, z: 0}
   m_LocalScale: {x: 48.1, y: 1, z: 51.29}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -626,6 +626,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Sample19
       objectReference: {fileID: 0}
+    - target: {fileID: 396108236982702235, guid: f330bee2f16cb5344bcdb7a63f0af26e, type: 3}
+      propertyPath: m_TagString
+      value: Player
+      objectReference: {fileID: 0}
     - target: {fileID: 4682464191710234365, guid: f330bee2f16cb5344bcdb7a63f0af26e, type: 3}
       propertyPath: m_CollisionDetection
       value: 0
@@ -760,7 +764,7 @@ GameObject:
   - component: {fileID: 832575518}
   m_Layer: 0
   m_Name: Global Volume
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -875,6 +879,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1015383715}
   m_CullTransparentMesh: 1
+--- !u!1 &1163028683 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6475289522198145022, guid: 2956da219dad69443b38e0b6b59a43f0, type: 3}
+  m_PrefabInstance: {fileID: 8188238174825710969}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1163028688
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1163028683}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6109565bdd5f4284692d10627ada2add, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FallingTrap
 --- !u!1 &1231639559
 GameObject:
   m_ObjectHideFlags: 0
@@ -1586,7 +1607,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6475289522198145022, guid: 2956da219dad69443b38e0b6b59a43f0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1163028688}
   m_SourcePrefab: {fileID: 100100000, guid: 2956da219dad69443b38e0b6b59a43f0, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
