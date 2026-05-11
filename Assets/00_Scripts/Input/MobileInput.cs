@@ -1,63 +1,47 @@
 using UnityEngine;
 using UnityEngine.UI;
+
 public class MobileInput : MonoBehaviour, IInputProvider
 {
     private Joystick joystick => Joystick.Instance;
     [SerializeField] private Button jumpButton;
 
-    bool isJumpPressed = false;
-
-    void Awake()
-    {
-        if (!Application.isMobilePlatform)
-        {
-            DisableHandle();
-        }
-        jumpButton.onClick.AddListener(OnJumpButtonPressed);
-        SubcribeListener();
-    }
-
-    private void OnJumpButtonPressed()
-    {
-        isJumpPressed = true;
-    }
+    private bool isJumpPressed;
 
     public Vector2 MoveInput => joystick.inputVector;
 
     public bool Jump => isJumpPressed;
 
-    void LateUpdate()
+    private void Awake()
+    {
+
+        jumpButton.onClick.AddListener(OnJumpPressed);
+    }
+
+    void OnJumpPressed()
+    {
+        isJumpPressed = true;
+    }
+
+    private void LateUpdate()
     {
         isJumpPressed = false;
     }
 
-
-    void DisableHandle()
+    public void Active()
     {
-        Joystick.Instance.gameObject.SetActive(false);
+        joystick.gameObject.SetActive(true);
+        jumpButton.gameObject.SetActive(true);
+    }
+
+    public void Deactive()
+    {
+        joystick.gameObject.SetActive(false);
         jumpButton.gameObject.SetActive(false);
     }
 
-    public void SubcribeListener()
+    private void OnDestroy()
     {
-        Observer.Subscribe("MobileInput", (data) =>
-        {
-            PlayerController player = data[0] as PlayerController;
-            Init(player);
-        });
-    }
-
-    public void Init(PlayerController player)
-    {
-        player.Input = this;
-    }
-
-    void OnDisable()
-    {
-        Observer.Unsubscribe("MobileInput", (data) =>
-        {
-            PlayerController player = data[0] as PlayerController;
-            Init(player);
-        });
+        jumpButton.onClick.RemoveListener(OnJumpPressed);
     }
 }

@@ -74,16 +74,12 @@ public class LevelImporter
         foreach (var levelData in data.levels)
         {
             string assetPath = $"{dataFolder}/Level_{levelData.Id}.asset";
+            string fullPath = Path.Combine(Application.dataPath.Replace("Assets", ""), assetPath);
 
-            // Prevent duplicate asset
-            Level existingLevel = AssetDatabase.LoadAssetAtPath<Level>(assetPath);
-
-            if (existingLevel != null)
+            // Skip if asset file already exists on disk
+            if (File.Exists(fullPath))
             {
-                existingLevel.Id = levelData.Id;
-                existingLevel.SceneName = levelData.SceneName;
-                EditorUtility.SetDirty(existingLevel);
-                Debug.Log($"Updated: {assetPath}");
+                Debug.Log($"Skipped (already exists): {assetPath}");
             }
             else
             {

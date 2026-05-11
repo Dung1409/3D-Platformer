@@ -1,16 +1,19 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+
 public class KeyboardInput : MonoBehaviour, IInputProvider
 {
-    InputAction moveAction;
-    InputAction jumpAction;
-    public bool Jump => jumpAction.triggered;
+    private InputAction moveAction;
+    private InputAction jumpAction;
 
     public Vector2 MoveInput => moveAction.ReadValue<Vector2>();
 
-    void Awake()
+    public bool Jump => jumpAction.triggered;
+
+    private void Awake()
     {
         moveAction = new InputAction("Move", InputActionType.Value);
+
         moveAction.AddCompositeBinding("2DVector")
             .With("Up", "<Keyboard>/w")
             .With("Down", "<Keyboard>/s")
@@ -23,36 +26,28 @@ public class KeyboardInput : MonoBehaviour, IInputProvider
             .With("Left", "<Keyboard>/leftArrow")
             .With("Right", "<Keyboard>/rightArrow");
 
-        jumpAction = new InputAction("Jump", InputActionType.Button, "<Keyboard>/space");
+        jumpAction = new InputAction(
+            "Jump",
+            InputActionType.Button,
+            "<Keyboard>/space"
+        );
+    }
+
+    public void Active()
+    {
         moveAction.Enable();
         jumpAction.Enable();
-
-        SubcribeListener();
     }
 
-    void OnDisable()
+    public void Deactive()
     {
-        moveAction.Disable();
-        jumpAction.Disable();
-        Observer.Unsubscribe("KeyboardInput", (data) =>
-        {
-            PlayerController player = data[0] as PlayerController;
-            Init(player);
-        });
+        // moveAction.Disable();
+        // jumpAction.Disable();
     }
 
-    public void SubcribeListener()
+    private void OnDestroy()
     {
-        Observer.Subscribe("KeyboardInput", (data) =>
-        {
-            PlayerController player = data[0] as PlayerController;
-            Init(player);
-        });
+        moveAction.Dispose();
+        jumpAction.Dispose();
     }
-
-    public void Init(PlayerController player)
-    {
-        player.Input = this;
-    }
-
 }

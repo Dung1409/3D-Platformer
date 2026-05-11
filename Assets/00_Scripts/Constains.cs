@@ -1,5 +1,6 @@
 public static class Constains
 {
+    public static readonly string HomeScene = "Home Scene";
     public static readonly string MenuScene = "Menu Scene";
     public static readonly string LevelScene = "Level Scene";
     public static readonly string SkillPath = "Skills";

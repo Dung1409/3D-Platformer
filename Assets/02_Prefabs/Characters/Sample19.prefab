@@ -43,8 +43,8 @@ GameObject:
   - component: {fileID: 4721133151363603205}
   - component: {fileID: 1714606624465873609}
   - component: {fileID: 6657959049131866098}
-  - component: {fileID: 5952064514956851099}
   - component: {fileID: 4682464191710234365}
+  - component: {fileID: 1756633189659833279}
   m_Layer: 0
   m_Name: Sample19
   m_TagString: Untagged
@@ -113,22 +113,6 @@ CapsuleCollider:
   m_Height: 0.3658948
   m_Direction: 1
   m_Center: {x: 0, y: 0.2, z: 0}
---- !u!114 &5952064514956851099
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 396108236982702235}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 165ada99db205d34b9ad5d1b49982fcf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  speed: 2.5
-  jumpForce: 5
-  isGrounded: 0
-  inputProviderObject: {fileID: 0}
 --- !u!54 &4682464191710234365
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -154,8 +138,20 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 0
+  m_Constraints: 112
   m_CollisionDetection: 0
+--- !u!114 &1756633189659833279
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 396108236982702235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20011d0a590dd9a47a176090426e4a54, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimationController
 --- !u!1 &401043923999937408
 GameObject:
   m_ObjectHideFlags: 0
