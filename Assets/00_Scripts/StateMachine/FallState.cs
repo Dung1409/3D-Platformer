@@ -1,5 +1,8 @@
 public class FallState : State<PlayerController>
 {
+    float stuckTimer;
+    const float stuckTimeout = 1.5f;
+
     public FallState(PlayerController player) : base(player)
     {
 
@@ -7,10 +10,12 @@ public class FallState : State<PlayerController>
 
     public override void Enter()
     {
+        stuckTimer = 0f;
     }
 
     public override void Exit()
     {
+        stuckTimer = 0f;
     }
 
     public override void Update()
@@ -28,13 +33,22 @@ public class FallState : State<PlayerController>
             return;
         }
 
-        if (_owner.VerticalVelocity < 0f)
+        stuckTimer += Time.deltaTime;
+        if (stuckTimer > stuckTimeout)
         {
-            return;
+            if (_owner.Input.MoveInput.magnitude > 0.1f)
+            {
+                _owner.stateMachine.ChangeState<MoveState>();
+            }
+            else
+            {
+                _owner.stateMachine.ChangeState<IdleState>();
+            }
         }
     }
 
     public override void FixedUpdate()
     {
+        _owner.Move();
     }
 }

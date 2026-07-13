@@ -1456,7 +1456,7 @@ GameObject:
   - component: {fileID: 7080754023760740890}
   - component: {fileID: 6124647607859273719}
   - component: {fileID: 5582612423405652556}
-  - component: {fileID: 7161187706333419450}
+  - component: {fileID: 6685289533818840826}
   m_Layer: 0
   m_Name: 2
   m_TagString: Untagged
@@ -1552,7 +1552,7 @@ CapsuleCollider:
   m_Height: 0.3658948
   m_Direction: 1
   m_Center: {x: -6.211243e-18, y: 0.18355912, z: -0.0014136396}
---- !u!114 &7161187706333419450
+--- !u!114 &6685289533818840826
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1561,13 +1561,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 5438401332179541704}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 165ada99db205d34b9ad5d1b49982fcf, type: 3}
+  m_Script: {fileID: 11500000, guid: 20011d0a590dd9a47a176090426e4a54, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  speed: 2.5
-  jumpForce: 5
-  isGrounded: 0
-  inputProviderObject: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimationController
 --- !u!1 &5526953277715409954
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
@@ -9,11 +7,11 @@ public class PlayerController : MonoBehaviour
     Rigidbody rb;
     PlayerAnimationController anim;
     [Header("Movement")]
-    [SerializeField] float speed = 5f;
-    [SerializeField] float jumpForce = 10f;
+    [SerializeField] float speed = 2.5f;
+    [SerializeField] float jumpForce = 5f;
 
     [Header("Ground Check")]
-    [SerializeField] float groundCheckDistance = 0.1f;
+    [SerializeField] float groundCheckDistance = 0.3f;
     [SerializeField] LayerMask groundLayer;
 
 
@@ -22,7 +20,7 @@ public class PlayerController : MonoBehaviour
     public PlayerStateMachine stateMachine { get; private set; }
 
     Vector3 GroundOrigin =>
-        transform.position + Vector3.up * 0.1f;
+        transform.position + Vector3.up * 0.15f;
 
     void Awake()
     {
@@ -34,20 +32,23 @@ public class PlayerController : MonoBehaviour
 
     void Start()
     {
-        ChoosePlatform();
+        Input = InputManager.Instance.InputProvider;
         groundLayer = LayerMask.GetMask("Ground");
     }
 
     void Update()
     {
-        Debug.Log(Input.MoveInput);
-        Debug.Log(stateMachine.Machine.currentState);
         stateMachine.Update();
     }
 
     void FixedUpdate()
     {
         stateMachine.FixedUpdate();
+    }
+
+    void LateUpdate()
+    {
+        stateMachine.LastUpdate();
     }
 
     #region Movement
@@ -137,19 +138,6 @@ public class PlayerController : MonoBehaviour
     }
 
     #endregion
-
-    void ChoosePlatform()
-    {
-        string platform =
-            Application.isMobilePlatform
-            ? "MobileInput"
-            : "KeyboardInput";
-
-        Observer.Notify(
-            platform,
-            new object[] { this }
-        );
-    }
 
     public void Die()
     {

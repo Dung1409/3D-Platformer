@@ -31,6 +31,6 @@ public class JumpState : State<PlayerController>
 
     public override void FixedUpdate()
     {
-
+        _owner.Move();
     }
 }

@@ -6,9 +6,10 @@ public abstract class State<T> : IState
     {
         _owner = owner;
     }
-    
+
     public virtual void Enter() { }
     public virtual void Exit() { }
     public virtual void FixedUpdate() { }
     public virtual void Update() { }
+    public virtual void LastUpdate() { }
 }

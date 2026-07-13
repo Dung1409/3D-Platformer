@@ -6,13 +6,8 @@ public class MenuScene : MonoBehaviour
 {
 
     [SerializeField] private Button playButton;
-
-    [SerializeField] private Button skillButton;
-
     [SerializeField] private CurrentCharacter currentCharacter;
     Dictionary<string, int> characterIndexMap = new Dictionary<string, int>();
-
-    private string selectedCharacterId { get; set; }
 
     private List<Character> characters;
     void Awake()
@@ -26,12 +21,6 @@ public class MenuScene : MonoBehaviour
     void Start()
     {
         playButton.onClick.AddListener(OnPlayButtonClicked);
-        skillButton.onClick.AddListener(OnSkillButtonClicked);
-    }
-
-    private void OnSkillButtonClicked()
-    {
-        // skillPanel.SetActive(!skillPanel.activeSelf);
     }
 
     public void OnPlayButtonClicked()
@@ -39,10 +28,4 @@ public class MenuScene : MonoBehaviour
         GameManager.Instance.LoadScene("Level Scene");
     }
 
-    void SwitchSkill()
-    {
-        //button right -> next character
-        //button left -> previous character
-        //update current character
-    }
 }

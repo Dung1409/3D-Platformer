@@ -43,6 +43,11 @@ public class PlayerStateMachine
         Machine.FixedUpdate();
     }
 
+    public void LastUpdate()
+    {
+        Machine.LastUpdate();
+    }
+
     public void ChangeState<T>()
         where T : State<PlayerController>
     {

@@ -1,0 +1,13 @@
+{
+    "total" : "2",
+    "levels" : [
+        {
+            "Id" : "1",
+            "SceneName" : "Level 1"
+        },
+        {
+            "Id" : "2",
+            "SceneName" : "Level 2"
+        }
+    ]
+}
